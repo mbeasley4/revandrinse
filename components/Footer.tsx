@@ -102,7 +102,7 @@ export default function Footer() {
               </Link>
             ))}
             <a
-              href="sms:+15134322052"
+              href="sms:+15134322052" data-cta="footer_nav_book_now"
               className="text-purple-400/70 hover:text-purple-300 text-xs tracking-widest uppercase transition-colors"
               style={{ fontFamily: "var(--font-oswald)" }}
             >
@@ -121,7 +121,7 @@ export default function Footer() {
           </p>
           <div className="flex flex-col gap-3">
             <a
-              href="sms:+15134322052"
+              href="sms:+15134322052" data-cta="footer_contact_phone"
               className="text-white/60 hover:text-white text-sm tracking-wide transition-colors"
               style={{ fontFamily: "var(--font-oswald)" }}
             >

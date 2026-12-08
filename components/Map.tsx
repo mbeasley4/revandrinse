@@ -96,7 +96,7 @@ export default function Map() {
                 Book an Appointment
               </p>
               <a
-                href="sms:+15134322052"
+                href="sms:+15134322052" data-cta="location_phone"
                 className="block text-[clamp(1.6rem,4vw,2.2rem)] text-white leading-tight hover:text-purple-300 transition-colors"
                 style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.05em" }}
               >
@@ -163,7 +163,7 @@ export default function Map() {
             </div>
 
             <a
-              href="sms:+15134322052"
+              href="sms:+15134322052" data-cta="location_button"
               className="btn-glow block text-center bg-purple-700 hover:bg-purple-600 text-white px-6 py-3.5 rounded-full text-sm tracking-widest uppercase"
               style={{ fontFamily: "var(--font-oswald)" }}
             >

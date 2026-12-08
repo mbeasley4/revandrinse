@@ -46,7 +46,7 @@ export default function Nav() {
             </Link>
           ))}
           <a
-            href="sms:+15134322052"
+            href="sms:+15134322052" data-cta="nav_desktop_book_now"
             className="btn-glow bg-purple-700 hover:bg-purple-600 text-white px-7 py-2.5 rounded-full text-sm tracking-widest uppercase"
             style={{ fontFamily: "var(--font-oswald)" }}
           >
@@ -57,7 +57,7 @@ export default function Nav() {
         {/* Mobile: compact Book + hamburger */}
         <div className="flex md:hidden items-center gap-3">
           <a
-            href="sms:+15134322052"
+            href="sms:+15134322052" data-cta="nav_mobile_book"
             className="btn-glow bg-purple-700 hover:bg-purple-600 text-white px-5 py-2 rounded-full text-sm tracking-widest uppercase"
             style={{ fontFamily: "var(--font-oswald)" }}
           >

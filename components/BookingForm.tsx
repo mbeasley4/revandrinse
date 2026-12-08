@@ -47,7 +47,7 @@ export default function BookingForm() {
         style={{ fontFamily: "var(--font-oswald)" }}
       >
         The easiest way to book&nbsp;&mdash;&nbsp;text us at&nbsp;
-        <a href="sms:+15134322052" className="text-purple-400 hover:text-purple-300 transition-colors font-semibold">
+        <a href="sms:+15134322052" data-cta="booking_section_phone" className="text-purple-400 hover:text-purple-300 transition-colors font-semibold">
           (513) 432-2052
         </a>
       </p>

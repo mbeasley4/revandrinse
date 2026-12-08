@@ -147,7 +147,7 @@ export default function Hero() {
         {/* CTA */}
         <a
           ref={ctaRef}
-          href="sms:+15134322052"
+          href="sms:+15134322052" data-cta="hero_button"
           className="mt-8 inline-block bg-purple-700 hover:bg-purple-600 text-white px-12 py-4 rounded-full font-semibold tracking-widest uppercase text-sm btn-glow"
           style={{ fontFamily: "var(--font-oswald)" }}
         >
@@ -160,7 +160,7 @@ export default function Hero() {
           style={{ fontFamily: "var(--font-oswald)" }}
         >
           Text&nbsp;
-          <a href="sms:+15134322052" className="text-purple-400 hover:text-purple-300 transition-colors">
+          <a href="sms:+15134322052" data-cta="hero_phone" className="text-purple-400 hover:text-purple-300 transition-colors">
             (513) 432-2052
           </a>
           &nbsp;to book with us

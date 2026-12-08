@@ -447,7 +447,7 @@ export default async function BeforeAfterPage() {
             </span>
           </p>
           <a
-            href="sms:+15134322052"
+            href="sms:+15134322052" data-cta="before_after_page_button"
             className="btn-glow inline-block bg-purple-700 hover:bg-purple-600 text-white px-14 py-5 rounded-full font-semibold tracking-widest uppercase text-sm transition-colors"
             style={{ fontFamily: "var(--font-oswald)" }}
           >
