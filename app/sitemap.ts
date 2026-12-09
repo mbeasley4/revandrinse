@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SERVICE_PAGES } from "@/lib/services";
 
-const siteUrl = "https://revandrinse.com";
+const siteUrl = "https://www.revandrinseauto.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -17,5 +18,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/services`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...SERVICE_PAGES.map((service) => ({
+      url: `${siteUrl}/services/${service.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

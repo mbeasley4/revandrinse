@@ -6,8 +6,13 @@ import { useState } from "react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
   { href: "/before-after", label: "Before & After" },
 ];
+
+// "/services" should stay highlighted on its sub-pages; "/" must match exactly.
+const isActive = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
 export default function Nav() {
   const pathname = usePathname();
@@ -36,7 +41,7 @@ export default function Nav() {
               key={href}
               href={href}
               className={`text-sm tracking-widest uppercase transition-colors ${
-                pathname === href
+                isActive(pathname, href)
                   ? "text-purple-400"
                   : "text-white/55 hover:text-white"
               }`}
@@ -88,7 +93,7 @@ export default function Nav() {
               href={href}
               onClick={() => setOpen(false)}
               className={`text-sm tracking-widest uppercase transition-colors ${
-                pathname === href ? "text-purple-400" : "text-white/55 hover:text-white"
+                isActive(pathname, href) ? "text-purple-400" : "text-white/55 hover:text-white"
               }`}
               style={{ fontFamily: "var(--font-oswald)" }}
             >

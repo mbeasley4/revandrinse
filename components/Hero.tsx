@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { createTimeline } from "animejs";
 
 export default function Hero() {
-  const locationRef = useRef<HTMLParagraphElement>(null);
+  const locationRef = useRef<HTMLSpanElement>(null);
   const revRef = useRef<HTMLSpanElement>(null);
   const rinseRef = useRef<HTMLSpanElement>(null);
   const subRef = useRef<HTMLSpanElement>(null);
@@ -100,16 +100,8 @@ export default function Hero() {
           filter: "blur(24px)",
         }} />
 
-        {/* Location chip */}
-        <p
-          ref={locationRef}
-          className="mb-4 text-xs tracking-[0.3em] uppercase text-purple-400 opacity-80"
-          style={{ fontFamily: "var(--font-oswald)" }}
-        >
-          Madeira, Ohio
-        </p>
-
-        {/* Main brand name */}
+        {/* One heading carrying brand, service and location, so search engines
+            read "mobile auto detailing in Madeira & Cincinnati" as the page topic. */}
         <h1
           className="leading-none tracking-wide"
           style={{ fontFamily: "var(--font-bebas)" }}
@@ -122,9 +114,16 @@ export default function Hero() {
           </span>
           <span
             ref={subRef}
-            className="block text-[clamp(1.1rem,4vw,2rem)] tracking-[0.5em] text-white/70 mt-1"
+            className="block text-[clamp(1rem,4vw,2rem)] tracking-[0.3em] text-white/70 mt-1"
           >
-            AUTO DETAILING
+            MOBILE AUTO DETAILING
+          </span>
+          <span
+            ref={locationRef}
+            className="block mt-3 text-xs sm:text-sm tracking-[0.3em] uppercase text-purple-400 leading-normal"
+            style={{ fontFamily: "var(--font-oswald)" }}
+          >
+            Madeira &amp; Greater Cincinnati, Ohio
           </span>
         </h1>
 

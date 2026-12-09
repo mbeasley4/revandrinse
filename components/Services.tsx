@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 const services = [
   {
     title: "Exterior Wash",
+    href: "/services/exterior-detailing",
     desc: "Wheel cleaning, prewash & contact wash to prevent wear and scratches on paint.",
     icon: (
       <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -16,6 +19,7 @@ const services = [
   },
   {
     title: "Interior Detail",
+    href: "/services/interior-detailing",
     desc: "Floor mat and carpet cleaning, vacuuming, surface wipe down & leather conditioning.",
     icon: (
       <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -29,6 +33,7 @@ const services = [
   },
   {
     title: "Steam Cleaning",
+    href: "/services/interior-detailing",
     desc: "High-temperature steam blasts away grime & bacteria.",
     icon: (
       <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -44,6 +49,7 @@ const services = [
   },
   {
     title: "Clay Bar Treatment",
+    href: "/services/clay-bar-treatment",
     desc: "Removes embedded contaminants for a glass-smooth finish.",
     icon: (
       <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -56,6 +62,7 @@ const services = [
   },
   {
     title: "Carpet Shampooing",
+    href: "/services/interior-detailing",
     desc: "Hot-water extraction lifts stains & eliminates odors.",
     icon: (
       <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -104,8 +111,9 @@ export default function Services() {
 
         <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {services.map((s) => (
-            <div
+            <Link
               key={s.title}
+              href={s.href}
               className="card-glow rounded-2xl p-6 flex flex-col items-center gap-3 text-center"
               style={{
                 background:
@@ -129,9 +137,19 @@ export default function Services() {
               >
                 {s.desc}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
+
+        <p className="mt-10">
+          <Link
+            href="/services"
+            className="text-purple-300 hover:text-purple-200 text-xs tracking-widest uppercase underline underline-offset-4"
+            style={{ fontFamily: "var(--font-oswald)" }}
+          >
+            See all services &amp; what&apos;s included
+          </Link>
+        </p>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import { SERVICE_AREAS } from "@/lib/business";
+
 export default function Map() {
   return (
     <section
@@ -39,12 +41,7 @@ export default function Map() {
 
         {/* Community tags */}
         <div className="max-w-3xl mx-auto px-4 mb-12 flex flex-wrap justify-center gap-2">
-          {[
-            "Madeira", "Blue Ash", "Montgomery", "Mason", "West Chester",
-            "Kenwood", "Anderson Township", "Symmes Township", "Loveland",
-            "Sharonville", "Evendale", "Forest Park", "Norwood", "Milford",
-            "Landen", "Springboro",
-          ].map((city) => (
+          {SERVICE_AREAS.map((city) => (
             <span
               key={city}
               className="px-3 py-1 rounded-full text-xs tracking-widest uppercase text-purple-200/80"

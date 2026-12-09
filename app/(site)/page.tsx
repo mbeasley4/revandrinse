@@ -6,13 +6,24 @@ import BeforeAfter from "@/components/BeforeAfter";
 import BookingForm from "@/components/BookingForm";
 import Map from "@/components/Map";
 import FAQ from "@/components/FAQ";
+import {
+  ADDONS,
+  PACKAGES,
+  PRICE_RANGE,
+  SERVICE_AREAS,
+  SERVICE_AREA_ANSWER,
+  SITE_TITLE,
+  VEHICLES,
+} from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Rev & Rinse Auto Detailing | Madeira, Ohio",
+  // `absolute` skips the root layout's "%s | Rev & Rinse Auto Detailing" template,
+  // which was appending the brand a second time.
+  title: { absolute: SITE_TITLE },
   description:
     "Professional mobile auto detailing in Madeira, Ohio & the Greater Cincinnati area. Exterior wash, interior detail, steam cleaning, clay bar treatment & carpet shampooing. Text us to book.",
   alternates: {
-    canonical: "https://revandrinse.com",
+    canonical: "https://www.revandrinseauto.com",
   },
   robots: {
     index: true,
@@ -30,7 +41,7 @@ const homeFaqs = [
   },
   {
     q: "Do you service my area?",
-    a: "We're mobile and serve Madeira, Blue Ash, Montgomery, Hyde Park, Anderson Township, and the broader I-275 corridor around Cincinnati, Ohio. Text us and we'll confirm.",
+    a: SERVICE_AREA_ANSWER,
   },
   {
     q: "What's included in an interior detail?",
@@ -42,6 +53,32 @@ const homeFaqs = [
   },
 ];
 
+// One priced offer per package and vehicle size, generated from the same data
+// the on-page quote picker uses, so the markup can never disagree with the page.
+const packageOffers = PACKAGES.flatMap((pkg) =>
+  VEHICLES.map((vehicle) => ({
+    "@type": "Offer",
+    name: `${pkg.name} — ${vehicle.label}`,
+    price: pkg.prices[vehicle.id].toFixed(2),
+    priceCurrency: "USD",
+    itemOffered: {
+      "@type": "Service",
+      name: pkg.name,
+      description: pkg.description,
+    },
+  }))
+);
+
+// Add-ons are priced by severity on inspection, so they carry no fixed price.
+const addonOffers = ADDONS.map((addon) => ({
+  "@type": "Offer",
+  itemOffered: {
+    "@type": "Service",
+    name: addon.name,
+    description: addon.description,
+  },
+}));
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -49,16 +86,16 @@ const jsonLd = {
       "@type": "AutomotiveBusiness",
       // Stable @id lets every other page reference this single business entity —
       // important for GEO/entity resolution across the site.
-      "@id": "https://revandrinse.com/#business",
+      "@id": "https://www.revandrinseauto.com/#business",
       name: "Rev & Rinse Auto Detailing",
       alternateName: "Rev and Rinse Auto Detailing",
       description:
         "Professional mobile auto detailing serving Madeira, Ohio and the Greater Cincinnati area along the I-275 corridor. We detail cars, SUVs, and mini vans at your home or office.",
-      url: "https://revandrinse.com",
+      url: "https://www.revandrinseauto.com",
       telephone: "+15134322052",
-      priceRange: "$$",
-      image: "https://revandrinse.com/images/revandrinse-social.png",
-      logo: "https://revandrinse.com/images/revrinse-logo.png",
+      priceRange: PRICE_RANGE,
+      image: "https://www.revandrinseauto.com/images/revandrinse-social.png",
+      logo: "https://www.revandrinseauto.com/images/revrinse-logo.png",
       currenciesAccepted: "USD",
       address: {
         "@type": "PostalAddress",
@@ -72,7 +109,10 @@ const jsonLd = {
         latitude: 39.1929,
         longitude: -84.3549,
       },
-      areaServed: {
+      areaServed: [
+        "Cincinnati, OH",
+        ...SERVICE_AREAS.map((a) => `${a}, OH`),
+        {
         "@type": "GeoCircle",
         geoMidpoint: {
           "@type": "GeoCoordinates",
@@ -81,7 +121,8 @@ const jsonLd = {
         },
         geoRadius: "32000",
         description: "Greater Cincinnati area along the I-275 corridor",
-      },
+        },
+      ],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -107,60 +148,15 @@ const jsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Auto Detailing Services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Exterior Wash",
-              description: "Hand wash, wheel scrub, streak-free rinse & blow dry.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Interior Detail",
-              description:
-                "Deep vacuuming, surface wipe-down & leather conditioning.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Steam Cleaning",
-              description:
-                "High-temperature steam blasts away grime & bacteria.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Clay Bar Treatment",
-              description:
-                "Removes embedded contaminants for a glass-smooth finish.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Carpet Shampooing",
-              description:
-                "Hot-water extraction lifts stains & eliminates odors.",
-            },
-          },
-        ],
+        itemListElement: [...packageOffers, ...addonOffers],
       },
     },
     {
       "@type": "WebSite",
-      "@id": "https://revandrinse.com/#website",
-      url: "https://revandrinse.com",
+      "@id": "https://www.revandrinseauto.com/#website",
+      url: "https://www.revandrinseauto.com",
       name: "Rev & Rinse Auto Detailing",
-      publisher: { "@id": "https://revandrinse.com/#business" },
+      publisher: { "@id": "https://www.revandrinseauto.com/#business" },
     },
     {
       "@type": "FAQPage",

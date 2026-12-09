@@ -67,7 +67,7 @@ const VEHICLE_SECTIONS = [
   {
     value: "suv",
     id: "suv",
-    label: "SUV",
+    label: "SUVsI w",
     tagline: "Bigger cabins, bigger results — every seat row spotless.",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full" aria-hidden="true">
@@ -78,7 +78,7 @@ const VEHICLE_SECTIONS = [
   {
     value: "minivan",
     id: "mini-van",
-    label: "Mini Van",
+    label: "Mini Vans",
     tagline: "Family haulers de-crumbed, de-stained & deep cleaned.",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full" aria-hidden="true">
@@ -133,13 +133,11 @@ const faqs = [
 export default async function BeforeAfterPage() {
   const pairs = await getPairs();
 
-  // Group into the three vehicle tiers, preserving section order.
   const grouped = VEHICLE_SECTIONS.map((section) => ({
     ...section,
     items: pairs.filter((p) => (p.vehicleType ?? "car") === section.value),
   })).filter((section) => section.items.length > 0);
 
-  // Running counter so slider alt text / numbering stays unique across sections.
   let runningIndex = 0;
 
   const jsonLd = {
@@ -183,8 +181,6 @@ export default async function BeforeAfterPage() {
         ],
       },
       {
-        // GEO/AEO: an explicit gallery ItemList by vehicle type helps generative
-        // engines understand the page is a structured collection of results.
         "@type": "ImageGallery",
         "name": "Rev & Rinse Before & After Detailing Results",
         "description":
@@ -221,67 +217,100 @@ export default async function BeforeAfterPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Header */}
-      <div className="pt-10 pb-8 text-center px-4">
-        <p
-          className="text-purple-400 text-sm tracking-[0.35em] uppercase mb-2"
-          style={{ fontFamily: "var(--font-oswald)" }}
-        >
-          The Proof
-        </p>
-        <h1
-          className="leading-none"
-          style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.05em" }}
-        >
-          <span className="block text-[clamp(3rem,12vw,7rem)] text-purple-400 text-glow">
-            Before &amp;
-          </span>
-          <span className="block text-[clamp(3rem,12vw,7rem)] text-white" style={{ marginTop: "-0.1em" }}>
-            After
-          </span>
-        </h1>
-        <p
-          className="mt-3 text-white/40 text-sm max-w-md mx-auto"
-          style={{ fontFamily: "var(--font-oswald)" }}
-        >
-          Drag each slider to reveal the transformation. Real results, grouped by vehicle.
-        </p>
-        <p
-          className="mt-2 text-white/25 text-xs tracking-widest"
-          style={{ fontFamily: "var(--font-oswald)" }}
-        >
-          Madeira · Blue Ash · Montgomery · Hyde Park · Anderson Township · Cincinnati, OH
-        </p>
+      {/* ═══════ HERO HEADER ═══════ */}
+      <div className="relative pt-16 pb-12 text-center px-4 overflow-hidden">
+        {/* Dramatic purple aurora behind the header */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 90% 70% at 50% 20%, rgba(147,51,234,0.25) 0%, rgba(109,40,217,0.08) 40%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 20% 50%, rgba(168,85,247,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(109,40,217,0.1) 0%, transparent 50%)",
+          }}
+        />
 
-        {/* Jump nav — anchors to each vehicle section */}
-        {grouped.length > 1 && (
-          <nav
-            className="mt-7 flex flex-wrap items-center justify-center gap-3"
-            aria-label="Jump to vehicle type"
+        <div className="relative z-10">
+          <p
+            className="text-purple-400 text-xs tracking-[0.4em] uppercase mb-3 animate-fade-up"
+            style={{ fontFamily: "var(--font-oswald)", animationDelay: "0.1s" }}
           >
-            {grouped.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="group flex items-center gap-2 rounded-full px-5 py-2 text-xs tracking-[0.2em] uppercase text-white/70 hover:text-white transition-all"
-                style={{
-                  fontFamily: "var(--font-oswald)",
-                  background: "linear-gradient(145deg, rgba(109,40,217,0.18), rgba(0,0,0,0.4))",
-                  border: "1px solid rgba(168,85,247,0.35)",
-                }}
-              >
-                <span className="w-4 h-4 text-purple-300 group-hover:text-purple-200 transition-colors">
-                  {section.icon}
-                </span>
-                {section.label}
-                <span className="text-purple-400/60">{section.items.length}</span>
-              </a>
-            ))}
-          </nav>
-        )}
+            Real Results, Real Rides
+          </p>
+          <h1
+            className="leading-none"
+            style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.05em" }}
+          >
+            <span
+              className="block text-[clamp(3.5rem,14vw,8rem)] text-purple-400 text-glow animate-fade-up"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Before &amp;
+            </span>
+            <span
+              className="block text-[clamp(3.5rem,14vw,8rem)] text-white animate-fade-up"
+              style={{ marginTop: "-0.08em", animationDelay: "0.3s" }}
+            >
+              After
+            </span>
+          </h1>
+
+          {/* Animated divider */}
+          <div className="flex items-center justify-center gap-3 mt-4 mb-4 animate-divider-expand" style={{ animationDelay: "0.5s" }}>
+            <div className="h-px w-24 bg-gradient-to-r from-transparent to-purple-500" />
+            <span className="text-purple-400 text-shimmer text-xs">✦</span>
+            <div className="h-px w-24 bg-gradient-to-l from-transparent to-purple-500" />
+          </div>
+
+          <p
+            className="text-white/50 text-sm max-w-lg mx-auto tracking-wide animate-fade-up"
+            style={{ fontFamily: "var(--font-oswald)", animationDelay: "0.6s" }}
+          >
+            Drag each slider to reveal the transformation. Real results from Rev&nbsp;&amp;&nbsp;Rinse, grouped by vehicle type.
+          </p>
+          <p
+            className="mt-2 text-white/25 text-xs tracking-widest animate-fade-up"
+            style={{ fontFamily: "var(--font-oswald)", animationDelay: "0.7s" }}
+          >
+            Madeira · Blue Ash · Montgomery · Hyde Park · Anderson Township · Cincinnati, OH
+          </p>
+
+          {/* ── Jump nav pills ── */}
+          {grouped.length > 1 && (
+            <nav
+              className="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-up"
+              aria-label="Jump to vehicle type"
+              style={{ animationDelay: "0.8s" }}
+            >
+              {grouped.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="group relative flex items-center gap-2.5 rounded-full px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-white/80 hover:text-white transition-all duration-300 hover:scale-105"
+                  style={{
+                    fontFamily: "var(--font-oswald)",
+                    background: "linear-gradient(145deg, rgba(109,40,217,0.25), rgba(0,0,0,0.5))",
+                    border: "1px solid rgba(168,85,247,0.4)",
+                    boxShadow: "0 0 20px rgba(109,40,217,0.15)",
+                  }}
+                >
+                  <span className="w-5 h-5 text-purple-300 group-hover:text-purple-200 transition-colors drop-shadow-[0_0_6px_rgba(168,85,247,0.6)]">
+                    {section.icon}
+                  </span>
+                  {section.label}
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
       </div>
 
-      {/* Vehicle sections */}
+      {/* ═══════ VEHICLE SECTIONS ═══════ */}
       {grouped.length === 0 ? (
         <div className="max-w-7xl mx-auto px-4 pb-20 text-center py-20">
           <p
@@ -297,88 +326,140 @@ export default async function BeforeAfterPage() {
             key={section.id}
             id={section.id}
             aria-label={`${section.label} before and after detailing results`}
-            className="relative scroll-mt-28 py-16"
-            style={{
-              background:
-                sIndex % 2 === 0
-                  ? "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(109,40,217,0.14) 0%, #000 65%)"
-                  : "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(109,40,217,0.12) 0%, #000 65%)",
-            }}
+            className="relative scroll-mt-28 py-20"
           >
-            {/* subtle grid overlay to match pricing aesthetic */}
+            {/* Section background — alternating dramatic gradients */}
             <div
-              className="absolute inset-0 pointer-events-none opacity-60"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  sIndex % 2 === 0
+                    ? "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(147,51,234,0.18) 0%, transparent 55%), radial-gradient(circle at 10% 80%, rgba(109,40,217,0.08) 0%, transparent 40%)"
+                    : "radial-gradient(ellipse 80% 60% at 50% 100%, rgba(147,51,234,0.16) 0%, transparent 55%), radial-gradient(circle at 90% 20%, rgba(109,40,217,0.08) 0%, transparent 40%)",
+              }}
+            />
+
+            {/* Grid overlay */}
+            <div
+              className="absolute inset-0 pointer-events-none opacity-40"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(109,40,217,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(109,40,217,0.04) 1px, transparent 1px)",
-                backgroundSize: "52px 52px",
-                maskImage: "linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)",
+                  "linear-gradient(rgba(109,40,217,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(109,40,217,0.06) 1px, transparent 1px)",
+                backgroundSize: "48px 48px",
+                maskImage: "linear-gradient(to bottom, transparent 5%, black 20%, black 80%, transparent 95%)",
+              }}
+            />
+
+            {/* Top edge glow line */}
+            <div
+              className="absolute top-0 left-1/2 -translate-x-1/2 h-px pointer-events-none"
+              style={{
+                width: "80%",
+                background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.5) 30%, rgba(168,85,247,0.8) 50%, rgba(168,85,247,0.5) 70%, transparent)",
+                boxShadow: "0 0 15px rgba(168,85,247,0.4), 0 0 40px rgba(109,40,217,0.2)",
               }}
             />
 
             <div className="relative z-10 max-w-7xl mx-auto px-4">
-              {/* Section header */}
-              <div className="flex flex-col items-center text-center mb-12">
+              {/* ── Section header ── */}
+              <div className="flex flex-col items-center text-center mb-16">
+                {/* Vehicle icon with animated glow */}
                 <div
-                  className="w-16 h-16 mb-4 p-3.5 rounded-2xl text-purple-300"
+                  className="w-20 h-20 mb-5 p-4 rounded-2xl text-purple-300 animate-glow-pulse"
                   style={{
-                    background: "linear-gradient(160deg, rgba(109,40,217,0.3), rgba(0,0,0,0.6))",
-                    border: "1px solid rgba(168,85,247,0.45)",
-                    boxShadow: "0 0 30px rgba(109,40,217,0.25), inset 0 1px 0 rgba(168,85,247,0.2)",
+                    background: "linear-gradient(160deg, rgba(147,51,234,0.35) 0%, rgba(0,0,0,0.7) 100%)",
+                    border: "1px solid rgba(168,85,247,0.5)",
                   }}
                 >
                   {section.icon}
                 </div>
+
+                {/* Section number badge */}
+                <span
+                  className="text-purple-500/50 text-xs tracking-[0.5em] uppercase mb-2"
+                  style={{ fontFamily: "var(--font-oswald)" }}
+                >
+                  0{sIndex + 1}
+                </span>
+
                 <h2
-                  className="text-[clamp(2.25rem,7vw,4.5rem)] text-white leading-none text-glow"
-                  style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.05em" }}
+                  className="text-[clamp(2.75rem,9vw,5.5rem)] text-white leading-none text-glow"
+                  style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.06em" }}
                 >
                   {section.label}
                 </h2>
-                <div className="mt-3 h-px w-40 bg-linear-to-r from-transparent via-purple-400/70 to-transparent" />
+
+                {/* Wide gradient divider */}
+                <div className="mt-4 mb-5 flex items-center gap-4 w-64">
+                  <div className="flex-1 h-px bg-gradient-to-r from-transparent to-purple-500/70" />
+                  <div className="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.8)]" />
+                  <div className="flex-1 h-px bg-gradient-to-l from-transparent to-purple-500/70" />
+                </div>
+
                 <p
-                  className="mt-4 text-white/45 text-sm max-w-md tracking-wide"
+                  className="text-white/50 text-sm max-w-md tracking-wide"
                   style={{ fontFamily: "var(--font-oswald)" }}
                 >
                   {section.tagline}
                 </p>
+
               </div>
 
-              {/* Grid of sliders */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {section.items.map((pair) => {
+              {/* ── Slider grid ── */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                {section.items.map((pair, pairIdx) => {
                   runningIndex += 1;
                   return (
-                    <BeforeAfterSlider
+                    <div
                       key={pair._id}
-                      before={urlFor(pair.before.url).width(900).quality(80).auto("format").url()}
-                      after={urlFor(pair.after.url).width(900).quality(80).auto("format").url()}
-                      blurBefore={pair.before.lqip}
-                      blurAfter={pair.after.lqip}
-                      pairNumber={runningIndex}
-                      description={pair.description}
-                    />
+                      className="animate-fade-up"
+                      style={{ animationDelay: `${pairIdx * 0.12}s` }}
+                    >
+                      <BeforeAfterSlider
+                        before={urlFor(pair.before.url).width(900).quality(80).auto("format").url()}
+                        after={urlFor(pair.after.url).width(900).quality(80).auto("format").url()}
+                        blurBefore={pair.before.lqip}
+                        blurAfter={pair.after.lqip}
+                        pairNumber={runningIndex}
+                        description={pair.description}
+                      />
+                    </div>
                   );
                 })}
               </div>
             </div>
+
+            {/* Bottom edge glow */}
+            <div
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 h-px pointer-events-none"
+              style={{
+                width: "60%",
+                background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.3) 50%, transparent)",
+              }}
+            />
           </section>
         ))
       )}
 
-      {/* FAQ */}
+      {/* ═══════ FAQ ═══════ */}
       <section
-        className="max-w-3xl mx-auto px-4 pt-8 pb-20"
+        className="relative max-w-3xl mx-auto px-4 pt-12 pb-20"
         aria-label="Frequently asked questions about auto detailing"
       >
+        <div
+          className="absolute inset-0 pointer-events-none -z-10"
+          style={{
+            background: "radial-gradient(ellipse 80% 50% at 50% 30%, rgba(109,40,217,0.08) 0%, transparent 70%)",
+          }}
+        />
         <p
-          className="text-purple-400 text-sm tracking-[0.35em] uppercase mb-2 text-center"
+          className="text-purple-400 text-xs tracking-[0.4em] uppercase mb-2 text-center"
           style={{ fontFamily: "var(--font-oswald)" }}
         >
           Got Questions?
         </p>
         <h2
-          className="text-[clamp(2rem,6vw,3.5rem)] text-white leading-none mb-8 text-center"
+          className="text-[clamp(2rem,6vw,3.5rem)] text-white leading-none mb-10 text-center text-glow"
           style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.05em" }}
         >
           Common Questions
@@ -387,14 +468,14 @@ export default async function BeforeAfterPage() {
           {faqs.map(({ q, a }) => (
             <div
               key={q}
-              className="rounded-xl px-6 py-5"
+              className="group rounded-xl px-6 py-5 transition-all duration-300 hover:scale-[1.01]"
               style={{
-                background: "linear-gradient(145deg, rgba(109,40,217,0.1) 0%, rgba(0,0,0,0.5) 100%)",
+                background: "linear-gradient(145deg, rgba(109,40,217,0.12) 0%, rgba(0,0,0,0.5) 100%)",
                 border: "1px solid rgba(168,85,247,0.2)",
               }}
             >
               <dt
-                className="text-white text-sm tracking-wide mb-2"
+                className="text-white text-sm tracking-wide mb-2 group-hover:text-purple-200 transition-colors"
                 style={{ fontFamily: "var(--font-oswald)" }}
               >
                 {q}
@@ -410,9 +491,9 @@ export default async function BeforeAfterPage() {
         </dl>
       </section>
 
-      {/* CTA */}
+      {/* ═══════ CTA ═══════ */}
       <div
-        className="relative py-24 text-center overflow-hidden"
+        className="relative py-28 text-center overflow-hidden"
         style={{ borderTop: "1px solid rgba(168,85,247,0.3)" }}
       >
         <div
@@ -425,31 +506,42 @@ export default async function BeforeAfterPage() {
         />
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 80% 100% at 50% 50%, rgba(109,40,217,0.35) 0%, rgba(0,0,0,0) 70%)" }}
+          style={{ background: "radial-gradient(ellipse 80% 100% at 50% 50%, rgba(147,51,234,0.35) 0%, rgba(0,0,0,0) 70%)" }}
         />
 
         <div className="relative z-10">
           <p
-            className="text-purple-300 text-xs tracking-[0.4em] uppercase mb-3"
+            className="text-purple-300 text-xs tracking-[0.4em] uppercase mb-4"
             style={{ fontFamily: "var(--font-oswald)" }}
           >
             Book Your Detail
           </p>
           <p
-            className="leading-none mb-8"
+            className="leading-none mb-4"
             style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.05em" }}
           >
             <span className="block text-[clamp(2.5rem,8vw,6.5rem)] text-white">
               Ready to Transform
             </span>
-            <span className="block text-[clamp(3rem,12vw,9rem)] text-white">
-              Your Car?
+            <span className="block text-[clamp(3rem,12vw,9rem)] text-white text-glow">
+              Your Ride?
             </span>
           </p>
-          <a
-            href="sms:+15134322052" data-cta="before_after_page_button"
-            className="btn-glow inline-block bg-purple-700 hover:bg-purple-600 text-white px-14 py-5 rounded-full font-semibold tracking-widest uppercase text-sm transition-colors"
+
+          <p
+            className="text-white/40 text-sm max-w-md mx-auto mb-8 tracking-wide"
             style={{ fontFamily: "var(--font-oswald)" }}
+          >
+            Text us today and see your vehicle in our next before &amp; after gallery.
+          </p>
+
+          <a
+            href="sms:+15134322052"
+            className="btn-glow inline-block bg-purple-700 hover:bg-purple-600 text-white px-16 py-5 rounded-full font-semibold tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105"
+            style={{
+              fontFamily: "var(--font-oswald)",
+              boxShadow: "0 0 30px rgba(147,51,234,0.4), 0 0 60px rgba(109,40,217,0.2)",
+            }}
           >
             Text Us to Book
           </a>

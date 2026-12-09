@@ -1,3 +1,5 @@
+import { SERVICE_AREA_ANSWER } from "@/lib/business";
+
 const faqs = [
   {
     q: "How long does a full detail take?",
@@ -5,7 +7,7 @@ const faqs = [
   },
   {
     q: "Do you service my area?",
-    a: "We're mobile and serve Madeira, Blue Ash, Montgomery, Hyde Park, Anderson Township, and the broader I-275 corridor. Text us and we'll confirm.",
+    a: SERVICE_AREA_ANSWER,
   },
   {
     q: "What's included in an interior detail?",

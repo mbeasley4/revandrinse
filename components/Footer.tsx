@@ -90,6 +90,7 @@ export default function Footer() {
           <nav className="flex flex-col gap-3">
             {[
               { href: "/", label: "Home" },
+              { href: "/services", label: "Services" },
               { href: "/before-after", label: "Before & After" },
             ].map(({ href, label }) => (
               <Link

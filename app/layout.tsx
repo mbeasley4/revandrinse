@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Oswald } from "next/font/google";
 import "./globals.css";
+import { SITE_TITLE } from "@/lib/business";
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -13,12 +14,12 @@ const oswald = Oswald({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://revandrinse.com";
+const siteUrl = "https://www.revandrinseauto.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rev & Rinse Auto Detailing | Madeira, Ohio",
+    default: SITE_TITLE,
     template: "%s | Rev & Rinse Auto Detailing",
   },
   description:
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Rev & Rinse Auto Detailing",
     url: siteUrl,
-    title: "Rev & Rinse Auto Detailing | Madeira, Ohio",
+    title: SITE_TITLE,
     description:
       "Professional auto detailing in Madeira, Ohio. Steam cleaning, clay bar, interior & exterior — text us to book.",
     images: [
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rev & Rinse Auto Detailing | Madeira, Ohio",
+    title: SITE_TITLE,
     description:
       "Professional auto detailing in Madeira, Ohio. Steam cleaning, clay bar, interior & exterior — text us to book.",
     images: ["/images/revandrinse-social.png"],
